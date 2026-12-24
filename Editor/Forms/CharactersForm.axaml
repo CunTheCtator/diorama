@@ -1,0 +1,88 @@
+<local:SettingsForm xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Diorama.Editor"
+                    x:Class="Diorama.Editor.CharactersForm">
+  <DockPanel>
+    <Border DockPanel.Dock="Left" Width="208" Padding="12,16" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+      <ScrollViewer>
+        <StackPanel Spacing="6">
+          <ListBox x:Name="CharacterList" Classes="list people" />
+          <Button x:Name="AddCharacterButton" Classes="plain" Height="36" HorizontalAlignment="Stretch" Content="Add character" Foreground="{StaticResource SecondaryTextBrush}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Panel>
+      <TextBlock x:Name="EmptyText" Classes="secondary" Margin="32,24" TextWrapping="Wrap" Text="No characters yet. Add one to give it a name, a color and images." />
+      <ScrollViewer x:Name="Fields">
+        <StackPanel Margin="32,24" Spacing="20">
+          <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="20" RowSpacing="16">
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Name on screen" />
+            <TextBox x:Name="NameBox" Grid.Column="1" Classes="field" />
+
+            <TextBlock Grid.Row="1" Classes="secondary" VerticalAlignment="Top" Margin="0,9,0,0" Text="Name in scripts" />
+            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+              <DockPanel>
+                <Button x:Name="RenameButton" DockPanel.Dock="Right" Classes="field" Margin="10,0,0,0" Padding="14,0" Content="Rename" />
+                <TextBox x:Name="IdBox" Classes="field" IsReadOnly="True" Foreground="{StaticResource SecondaryTextBrush}" />
+              </DockPanel>
+              <TextBlock x:Name="OldNamesText" Classes="secondary" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="2" Classes="secondary" VerticalAlignment="Center" Text="Name color" />
+            <local:ColorField x:Name="NameColorField" Grid.Row="2" Grid.Column="1" />
+
+            <TextBlock Grid.Row="3" Classes="secondary" VerticalAlignment="Center" Text="Sprite size" />
+            <DockPanel Grid.Row="3" Grid.Column="1">
+              <TextBlock x:Name="SizeText" DockPanel.Dock="Right" Width="50" TextAlignment="Right" VerticalAlignment="Center" />
+              <Slider x:Name="SizeSlider" Margin="0,-8" SmallChange="0.01" LargeChange="0.1" />
+            </DockPanel>
+          </Grid>
+
+          <Grid x:Name="OutfitRow" ColumnDefinitions="150,*" ColumnSpacing="20">
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Default outfit" />
+            <ComboBox x:Name="OutfitBox" Grid.Column="1" MinHeight="36" HorizontalAlignment="Stretch" />
+          </Grid>
+
+          <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,18,0,0">
+            <StackPanel Spacing="14">
+              <DockPanel>
+                <Button x:Name="AddExpressionsButton" DockPanel.Dock="Right" Content="Add images" />
+                <TextBlock Classes="group" VerticalAlignment="Center" Text="Expressions" />
+              </DockPanel>
+              <TextBlock x:Name="NoExpressionsText" Classes="secondary" TextWrapping="Wrap" />
+              <UniformGrid x:Name="ExpressionGrid" Columns="4" ColumnSpacing="12" RowSpacing="12" />
+            </StackPanel>
+          </Border>
+
+          <Border x:Name="WholeImagesPanel" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,18,0,0">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="group" Text="Outfits and held items" />
+              <TextBlock x:Name="WholeImagesText" Classes="secondary" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+          <StackPanel x:Name="LayersPanel" Spacing="20">
+            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,18,0,0">
+              <StackPanel Spacing="14">
+                <DockPanel>
+                  <Button x:Name="AddOutfitsButton" DockPanel.Dock="Right" Content="Add images" />
+                  <TextBlock Classes="group" VerticalAlignment="Center" Text="Outfits" />
+                </DockPanel>
+                <UniformGrid x:Name="OutfitGrid" Columns="4" ColumnSpacing="12" RowSpacing="12" />
+              </StackPanel>
+            </Border>
+            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,18,0,0">
+              <StackPanel Spacing="14">
+                <DockPanel>
+                  <Button x:Name="AddItemsButton" DockPanel.Dock="Right" Content="Add images" />
+                  <TextBlock Classes="group" VerticalAlignment="Center" Text="Held items" />
+                </DockPanel>
+                <UniformGrid x:Name="ItemGrid" Columns="4" ColumnSpacing="12" RowSpacing="12" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Panel>
+  </DockPanel>
+</local:SettingsForm>

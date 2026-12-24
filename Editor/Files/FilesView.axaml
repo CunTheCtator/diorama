@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Diorama.Editor"
+             x:Class="Diorama.Editor.FilesView"
+             Background="{StaticResource SideBrush}">
+  <DockPanel>
+    <TextBox x:Name="SearchBox" DockPanel.Dock="Top" Margin="12,12,12,0" MinHeight="30" Height="30" Padding="10,5" VerticalContentAlignment="Center" PlaceholderText="Search all scripts" ToolTip.Tip="Ctrl+Shift+F or Cmd+Shift+F" />
+    <DockPanel x:Name="ResultPanel" IsVisible="False">
+      <TextBlock x:Name="ResultHeading" DockPanel.Dock="Top" Classes="secondary" Margin="16,12,16,8" TextWrapping="Wrap" />
+      <ListBox x:Name="ResultList" Classes="list results" Margin="8,0,8,12">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="local:SearchResult">
+            <StackPanel Spacing="2">
+              <TextBlock FontFamily="{StaticResource ScriptFont}" FontSize="12.5" TextTrimming="CharacterEllipsis">
+                <Run Text="{Binding Before, Mode=OneWay}" /><Run Text="{Binding Match, Mode=OneWay}" Foreground="{StaticResource AccentBrush}" /><Run Text="{Binding After, Mode=OneWay}" />
+              </TextBlock>
+              <TextBlock Classes="secondary" FontSize="12" Text="{Binding Place}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+    <Grid x:Name="Rows" RowDefinitions="Auto,*">
+      <ScrollViewer x:Name="FileScroll">
+        <StackPanel Margin="8,12,8,16" Spacing="14">
+          <StackPanel Spacing="4">
+            <DockPanel>
+              <Button x:Name="NewScriptButton" DockPanel.Dock="Right" Classes="add" Content="+" AutomationProperties.Name="New script" ToolTip.Tip="New script" />
+              <TextBlock Classes="section" Text="Scripts" />
+            </DockPanel>
+            <ListBox x:Name="ScriptList" Classes="list" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="section" Height="20" Text="Novel" />
+            <ListBox x:Name="SettingsList" Classes="list" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <DockPanel>
+              <Button x:Name="NewPluginButton" DockPanel.Dock="Right" Classes="add" Content="+" AutomationProperties.Name="New plugin" ToolTip.Tip="New plugin" />
+              <TextBlock Classes="section" Text="Plugins" />
+            </DockPanel>
+            <TextBlock x:Name="NoPluginsText" Classes="secondary" Margin="8,0" Text="None yet" />
+            <ListBox x:Name="PluginList" Classes="list" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+      <Border x:Name="LabelPanel" Grid.Row="1" Background="{StaticResource LabelPanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+        <DockPanel>
+          <TextBlock x:Name="LabelHeading" DockPanel.Dock="Top" Classes="group" Margin="16,12,16,8" TextTrimming="CharacterEllipsis" />
+          <ListBox x:Name="LabelList" Classes="list labels" Margin="8,0,8,12" FontFamily="{StaticResource ScriptFont}" FontSize="12.5">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="local:LabelItem">
+                <DockPanel Background="Transparent">
+                  <TextBlock DockPanel.Dock="Right" Classes="secondary" Margin="8,0,0,0" FontFamily="{StaticResource ContentControlThemeFontFamily}" FontSize="12" IsVisible="{Binding IsUnused}" Text="never used" ToolTip.Tip="Nothing jumps to this label, so players never reach it" />
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

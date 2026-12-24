@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="MiddleBrush" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="LabelPanelBrush" Color="#1b1b1b" />
+  <SolidColorBrush x:Key="SideBrush" Color="#242424" />
+  <SolidColorBrush x:Key="BarBrush" Color="#282828" />
+  <SolidColorBrush x:Key="HoverBrush" Color="#303030" />
+  <SolidColorBrush x:Key="SelectedBrush" Color="#3a3a3a" />
+  <SolidColorBrush x:Key="LineBrush" Color="#3a3a3a" />
+  <SolidColorBrush x:Key="OutlineBrush" Color="#4a4a4a" />
+  <SolidColorBrush x:Key="TextBrush" Color="#e6e6e6" />
+  <SolidColorBrush x:Key="SecondaryTextBrush" Color="#b0b0b0" />
+  <SolidColorBrush x:Key="AccentBrush" Color="#ffd666" />
+  <SolidColorBrush x:Key="ProblemBrush" Color="#ff8a70" />
+
+  <FontFamily x:Key="ScriptFont">avares://DioramaEditor/Fonts#JetBrains Mono NL</FontFamily>
+  <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+
+  <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+  <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#303030" />
+  <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#3a3a3a" />
+  <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Transparent" />
+  <SolidColorBrush x:Key="ButtonBorderBrush" Color="#4a4a4a" />
+  <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#5a5a5a" />
+  <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#5a5a5a" />
+  <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#3a3a3a" />
+  <SolidColorBrush x:Key="ButtonForeground" Color="#e6e6e6" />
+  <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#ffffff" />
+  <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#ffffff" />
+  <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#707070" />
+  <SolidColorBrush x:Key="AccentButtonBackground" Color="#ffd666" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#ffe08a" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#e6bf54" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#3a3a3a" />
+  <SolidColorBrush x:Key="AccentButtonForeground" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#808080" />
+
+  <SolidColorBrush x:Key="TextControlBackground" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="TextControlBorderBrush" Color="#454545" />
+  <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#5a5a5a" />
+  <SolidColorBrush x:Key="ComboBoxBackground" Color="#1e1e1e" />
+  <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#282828" />
+  <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#454545" />
+  <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#5a5a5a" />
+  <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#6b5a2a" />
+</ResourceDictionary>

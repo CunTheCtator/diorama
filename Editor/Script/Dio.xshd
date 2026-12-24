@@ -1,0 +1,28 @@
+<SyntaxDefinition name="Dio" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#8c8c8c" fontStyle="italic" />
+  <Color name="Text" foreground="#efcb8b" />
+  <Color name="Command" foreground="#8fb4ff" fontWeight="bold" />
+  <Color name="Option" foreground="#cf9df0" />
+  <Color name="Variable" foreground="#7fd6c2" />
+  <Color name="Number" foreground="#ffb086" />
+  <Color name="Speaker" foreground="#ff9d8a" fontWeight="bold" />
+  <Color name="Tag" foreground="#cf9df0" />
+  <RuleSet>
+    <Span color="Comment" begin="//" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Text" begin="&quot;" end="&quot;">
+      <RuleSet>
+        <Span begin="\\" end="." />
+        <Rule color="Tag">\{/?[a-z][\p{L}\p{Nd}_]*(=[^{}]*)?\}</Rule>
+        <Rule color="Variable">\[[\p{L}_][\p{L}\p{Nd}_]*\]</Rule>
+      </RuleSet>
+    </Span>
+    <Rule color="Tag">\{/?[a-z][\p{L}\p{Nd}_]*(=[^{}]*)?\}</Rule>
+    <Rule color="Speaker">^\s*[\p{L}_][\p{L}\p{Nd}_]*(?=\s+$)</Rule>
+    <Rule color="Command">@[\p{L}_]+</Rule>
+    <Rule color="Option">\#[\p{L}\p{Nd}_]+</Rule>
+    <Rule color="Variable">\$[\p{L}_][\p{L}\p{Nd}_]*</Rule>
+    <Rule color="Variable">\[[\p{L}_][\p{L}\p{Nd}_]*\]</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

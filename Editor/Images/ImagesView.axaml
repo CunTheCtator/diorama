@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Diorama.Editor.ImagesView">
+  <Panel>
+    <TextBlock x:Name="EmptyText" Classes="secondary" Margin="16,12" TextWrapping="Wrap" />
+    <ScrollViewer>
+      <StackPanel x:Name="Sections" Margin="16,12" Spacing="14" />
+    </ScrollViewer>
+  </Panel>
+</UserControl>

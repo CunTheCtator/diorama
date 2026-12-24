@@ -1,0 +1,16 @@
+title "Lost Property"
+start start
+version 1.0.0
+icon icon
+fade 1
+musicFade 3
+
+titleScreen {
+    background quay
+    logo logo
+    music nightDesk
+}
+
+globals {
+    finishedOnce false
+}

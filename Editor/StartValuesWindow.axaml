@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Diorama.Editor.StartValuesWindow"
+        Title="Values to start with"
+        Width="480"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="14">
+    <TextBlock x:Name="HeadingText" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+    <TextBlock Classes="secondary" TextWrapping="Wrap" Text="Kept until the editor is closed, also for Ctrl+Enter and Cmd+Enter." />
+    <ScrollViewer MaxHeight="400">
+      <StackPanel Spacing="8" Margin="0,0,14,0">
+        <StackPanel x:Name="VariableRows" Spacing="8" />
+        <StackPanel x:Name="GlobalPanel" Spacing="8" Margin="0,10,0,0">
+          <TextBlock Classes="group" Text="Global variables" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Text="These show what your own playthroughs have saved. Once one is changed here, that game saves no global variables." />
+          <StackPanel x:Name="GlobalRows" Spacing="8" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+    <DockPanel Margin="0,10,0,0">
+      <Button x:Name="ResetButton" DockPanel.Dock="Left" Classes="plain" Content="Reset all" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+        <Button x:Name="PlayButton" Content="Play" Classes="accent" IsDefault="True" />
+      </StackPanel>
+    </DockPanel>
+  </StackPanel>
+</Window>

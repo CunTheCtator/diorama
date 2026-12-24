@@ -1,0 +1,13 @@
+images {
+    openTin "The lunch tin"
+    office "The lost property desk"
+    quay "The last boat"
+    wheelhouse "The wheelhouse"
+}
+
+endings {
+    wrongUmbrella "The one with ducks"
+    closingTime "Closing time"
+    claimed "Claimed"
+    lastCrossing "The last crossing"
+}

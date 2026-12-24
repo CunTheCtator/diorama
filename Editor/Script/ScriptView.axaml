@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Diorama.Editor"
+             xmlns:edit="https://github.com/avaloniaui/avaloniaedit"
+             x:Class="Diorama.Editor.ScriptView"
+             Background="{StaticResource MiddleBrush}">
+  <DockPanel>
+    <Border x:Name="FormHeader" DockPanel.Dock="Top" Height="52" Padding="24,0" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+      <DockPanel>
+        <Button x:Name="VsCodeButton" DockPanel.Dock="Right" Content="Open in VS Code" VerticalAlignment="Center" />
+        <Border x:Name="ModeSwitch" DockPanel.Dock="Right" Classes="switch" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="FormButton" Content="Form" ToolTip.ShowOnDisabled="True" />
+            <Button x:Name="TextButton" Content="Text" />
+          </StackPanel>
+        </Border>
+        <TextBlock x:Name="FormTitle" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+      <Button x:Name="ProblemLine" Classes="bar">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+          <Ellipse x:Name="ProblemDot" Width="8" Height="8" Margin="0,0,10,0" Fill="{StaticResource ProblemBrush}" VerticalAlignment="Center" />
+          <TextBlock x:Name="ProblemHeading" Grid.Column="1" FontWeight="Medium" VerticalAlignment="Center" />
+          <TextBlock x:Name="FirstProblem" Grid.Column="2" Classes="secondary" Margin="10,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          <Path x:Name="ProblemArrow" Grid.Column="3" Data="M0 4.5 3.5 1 7 4.5" Stroke="{StaticResource SecondaryTextBrush}" StrokeThickness="1.6" VerticalAlignment="Center" />
+        </Grid>
+      </Button>
+    </Border>
+    <Border x:Name="ProblemPanel" DockPanel.Dock="Bottom" IsVisible="False" MaxHeight="220" Background="{StaticResource SideBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+      <ListBox x:Name="ProblemList" Classes="list" Margin="8" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="local:Problem">
+            <TextBlock Text="{Binding}" Margin="0,5" TextWrapping="Wrap" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+    <Panel>
+      <ContentControl x:Name="FormHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+      <edit:TextEditor x:Name="CodeEditor"
+                       WordWrap="True"
+                       FontFamily="{StaticResource ScriptFont}"
+                       FontSize="14"
+                       Background="Transparent"
+                       Foreground="{StaticResource TextBrush}"
+                       Padding="0,14,0,0" />
+    </Panel>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Diorama.Editor.ReleaseWindow"
+        Title="Release"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="10">
+    <TextBlock Text="Build the finished novel for:" />
+    <CheckBox x:Name="WindowsBox" Content="Windows" IsChecked="True" />
+    <CheckBox x:Name="InstallerBox" Content="with a Setup.exe as well" Margin="28,0,0,0" />
+    <CheckBox x:Name="MacBox" Content="Mac (Apple Silicon)" IsChecked="True" />
+    <CheckBox x:Name="LinuxBox" Content="Linux" IsChecked="True" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+      <Button x:Name="BuildButton" Content="Build" Classes="accent" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>

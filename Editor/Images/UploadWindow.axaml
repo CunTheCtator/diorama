@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Diorama.Editor.UploadWindow"
+        Width="760"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <Grid ColumnDefinitions="320,*" Margin="24">
+    <StackPanel Spacing="8">
+      <Image x:Name="Preview" MaxHeight="340" Stretch="Uniform" />
+      <TextBlock x:Name="SizeText" Opacity="0.7" TextWrapping="Wrap" />
+    </StackPanel>
+    <StackPanel Grid.Column="1" Margin="24,0,0,0" Spacing="10">
+      <TextBlock Text="What is it?" />
+      <ComboBox x:Name="KindBox" HorizontalAlignment="Stretch" />
+      <StackPanel x:Name="CharacterPanel" Spacing="10">
+        <TextBlock Text="Character" />
+        <ComboBox x:Name="CharacterBox" HorizontalAlignment="Stretch" />
+        <StackPanel x:Name="NewCharacterPanel" Spacing="10">
+          <TextBox x:Name="IdBox" PlaceholderText="Name in scripts, for example taavi" />
+          <TextBox x:Name="DisplayNameBox" PlaceholderText="Name on screen, for example Taavi Kull" />
+          <TextBox x:Name="ColorBox" PlaceholderText="Name color, for example #4a7fb5" />
+        </StackPanel>
+        <TextBlock Text="Part of the character" />
+        <ComboBox x:Name="LayerBox" HorizontalAlignment="Stretch" />
+      </StackPanel>
+      <TextBlock x:Name="NameLabel" TextWrapping="Wrap" />
+      <TextBox x:Name="NameBox" />
+      <TextBlock x:Name="ResultText" TextWrapping="Wrap" Opacity="0.7" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="SkipButton" Content="Skip" IsCancel="True" />
+        <Button x:Name="AddButton" Content="Add" Classes="accent" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Window>

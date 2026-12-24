@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Diorama.Editor.AliasWindow"
+        Title="Alias"
+        Width="620"
+        Height="620"
+        MinWidth="460"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="24">
+    <TextBlock x:Name="HeadingText" DockPanel.Dock="Top" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,14" />
+    <TextBox x:Name="FindBox" DockPanel.Dock="Top" PlaceholderText="Find a file" Margin="0,0,0,10" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,20,0,0">
+      <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+      <Button x:Name="ConfirmButton" Classes="accent" IsDefault="True" />
+    </StackPanel>
+    <StackPanel x:Name="NamePanel" DockPanel.Dock="Bottom" Spacing="6" Margin="0,14,0,0">
+      <TextBlock Classes="secondary" Text="Short name" />
+      <TextBox x:Name="NameBox" />
+      <TextBlock x:Name="NoteText" TextWrapping="Wrap" />
+    </StackPanel>
+    <Panel>
+      <TextBlock x:Name="EmptyText" Classes="secondary" Margin="12,6" TextWrapping="Wrap" />
+      <ListBox x:Name="FileList" Classes="list files" />
+    </Panel>
+  </DockPanel>
+</Window>

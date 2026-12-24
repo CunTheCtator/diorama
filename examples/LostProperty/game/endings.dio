@@ -1,0 +1,174 @@
+@label duckUmbrella {
+    I bring him the {item=umbrella}. It might keep a six-year-old dry, if the six-year-old stood still.
+    @show taavi surprised
+    taavi "That's the one."
+    renske "This one."
+    @show taavi worried
+    taavi "I remember the ducks."
+
+    @menu {
+        "Let him sign for it" {
+            @jump wrongUmbrella
+        }
+        "Put the umbrella back" {
+            renske "I'll keep looking, if it's all the same to you."
+            @jump shelf
+        }
+    }
+}
+
+@label wrongUmbrella {
+    He signs. I stamp the form and tear off his copy.
+    @play sfx stamp
+    @shake #strength 1 #over 0.3
+    @hide taavi #fade 0.6
+    Through the window I can see him cross the quay with the umbrella up. There isn't a cloud over the whole harbor.
+    @stop music
+    @scene shelf #fade 1.5
+    The truck comes at seven. I carry the boxes out myself, and at the bottom of the last one is a gray lunch tin with T.K. scratched in the lid.
+    I've thrown it in and signed for the load before I think of the form. KULL, TAAVI.
+    By then the truck is at the corner, waiting to turn onto the bridge.
+    $finishedOnce = true
+    @end wrongUmbrella
+}
+
+@label closingTime {
+    renske "I'm sorry, the desk is closed."
+    taavi "Of course. It was only an umbrella."
+    @hide taavi #fade 0.8
+    He holds the door on his way out, too.
+    @play sfx horn
+    The last boat goes at 21:40 with half the town on it. I do the shelf by myself, top to bottom, reading each tag before it goes in a box.
+    @scene shelf #fade 1
+    The last one is a gray lunch tin, found on the 21:40, nine years ago in March. Somebody has scratched T.K. in the lid.
+    His form is still on the counter.
+    There are four Kulls in the telephone book. The tin comes home with me on the bus, and after breakfast I'll start with the first.
+    $finishedOnce = true
+    @end closingTime
+}
+
+@label lunchTin {
+    I put the {item=lunchTin} on the counter between us.
+    @show taavi worried
+    taavi "That isn't an umbrella."
+    renske "No."
+    T.K. is scratched in the lid, probably with a nail. I turn the form around so that we can both read the name on it.
+
+    @if clues >= 2 && !guessed {
+        renske "It was a dry night, by the sound of it, and an umbrella with no handle."
+    }
+
+    taavi "Would you open it? I'd sooner it was someone who does this for a living."
+    @scene openTin #mask circle 1
+    There's a sandwich, or there was. Next to it, in a plastic sleeve, is a boatmaster's license.
+    It was issued on the second of March. My tag says the tin was handed in on the ninth.
+    renske "You'd had it a week."
+    taavi "There was a job going on this boat. Mate, and then skipper later on, if it suited."
+    taavi "I put the tin down to knock on the wheelhouse door. He was in there laughing at something on the radio."
+    renske "And then?"
+    taavi "Then we'd docked, and I was walking up the ramp with everybody else."
+    taavi "I've been at the sugar works since. It's all right. It's indoors."
+    @scene office #fade 1
+    @show taavi default #at 20
+    @play sfx horn
+    The horn goes for the last crossing. Bertil likes to give people ten minutes.
+
+    @menu {
+        "Stamp the form" {
+            @jump claimed
+        }
+        "Walk him to the quay" {
+            @jump quay
+        }
+    }
+}
+
+@label claimed {
+    Storage is fifty cents a day. I work it out on the back of the form, and for nine years it comes to more than I'd pay for the boat.
+    @play sfx stamp
+    @shake #strength 1 #over 0.3
+    So I stamp it {b}WAIVED{/b}, twice, because the pad is dry.
+    @show taavi smile
+    taavi "Thank you for keeping it."
+    renske "Do you want the sandwich?"
+    taavi "No."
+    I find him a bag for the sandwich. He puts the license in the pocket of his jacket, where he can get at it.
+    @hide taavi #fade 0.8
+    He holds the door until it shuts.
+    $finishedOnce = true
+    @end claimed
+}
+
+@label quay {
+    renske "Bring the tin."
+    There's a sign in the drawer that says BACK IN TEN MINUTES. I've worked here eleven years and never had a reason to hang it up.
+    @play music lastBoat
+    @scene quay #wipe left 1.2
+    @show taavi worried #at left #fade 0.4
+    @show bertil default #at right #fade 0.4
+    bertil "We're full, Renske. Everyone wants to say they were on it."
+    renske "He isn't a passenger."
+    Taavi holds up the tin. Bertil bends down until he can read the lid.
+    @show bertil surprised
+    @camera #at bertil #zoom 1.4 #over 1
+    bertil "T.K."
+    bertil "You're nine years late."
+    @camera reset #over 0.8
+    @show taavi surprised
+    taavi "You remember that?"
+    @show bertil default
+    bertil "I'd a man coming about a job, and what I got was a lunch tin on the mat. I held the boat twenty minutes in case he was being sick."
+    taavi "I wasn't sick."
+    bertil "No."
+    He tilts the license toward the deck lamp.
+    bertil "This ran out four years ago."
+    @show taavi worried
+    taavi "I know."
+    bertil "And I'm out of work at midnight, so I can't hire you."
+    The engine is running. Somebody on the upper deck has started a song and forgotten the second verse.
+    @show bertil smile
+    @bob bertil #times 1 #height 2 #every 0.4
+    bertil "Can you keep the harbor light over your left shoulder?"
+    @show taavi default
+    taavi "Yes."
+    bertil "Come on, then. I'll stand next to you."
+
+    @menu {
+        "Go aboard with them" {
+            @jump wheelhouse
+        }
+        "Watch from the quay" {
+            @jump fromTheQuay
+        }
+    }
+}
+
+@label wheelhouse {
+    @play sfx horn
+    @scene wheelhouse #fade 1.2
+    @show taavi default #at midleft #fade 0.4
+    @show bertil default #at right #fade 0.4
+    Eleven years beside this boat, and I've never been in the wheelhouse. It smells of coffee and wet rope.
+    Taavi takes the wheel with both hands. Bertil puts his own hands in his pockets, takes them out again, and ends up holding the lunch tin.
+    @camera #at 20 #y 35 #zoom 1.3 #over 4
+    The light on the point comes around over Taavi's left shoulder.
+    bertil "A bit more."
+    taavi "There's a current here."
+    @show bertil smile
+    bertil "So there is."
+    @camera reset #over 2
+    @show taavi smile
+    Nobody says anything else until the other side.
+    $finishedOnce = true
+    @end lastCrossing
+}
+
+@label fromTheQuay {
+    @hide taavi #fade 0.6
+    @hide bertil #fade 0.6
+    @play sfx horn
+    She goes out a little crooked. Then the bow comes around, and she runs straight for the far side with every window lit.
+    I still have his form. I cross out "umbrella", write "lunch tin, 1", and put it in the file with the others.
+    $finishedOnce = true
+    @end lastCrossing
+}

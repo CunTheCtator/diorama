@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Diorama.Editor.NewPluginWindow"
+        Title="New plugin"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="10">
+    <TextBlock Text="Name" />
+    <TextBox x:Name="NameBox" PlaceholderText="Fishing" />
+    <TextBlock Text="What does it start with?" Margin="0,8,0,0" />
+    <RadioButton x:Name="CommandButton" GroupName="Kind" IsChecked="True">
+      <StackPanel>
+        <TextBlock Text="A command" />
+        <TextBlock Classes="secondary" Text="Something a script can do" />
+      </StackPanel>
+    </RadioButton>
+    <RadioButton x:Name="ScreenButton" GroupName="Kind">
+      <StackPanel>
+        <TextBlock Text="A screen" />
+        <TextBlock Classes="secondary" Text="Opens over the story, with text, images and buttons" />
+      </StackPanel>
+    </RadioButton>
+    <RadioButton x:Name="AlwaysButton" GroupName="Kind">
+      <StackPanel>
+        <TextBlock Text="Always on screen" />
+        <TextBlock Classes="secondary" Text="Shown during the story, like points or money" />
+      </StackPanel>
+    </RadioButton>
+    <TextBlock x:Name="ResultText" Classes="secondary" TextWrapping="Wrap" Margin="0,8,0,0" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" />
+      <Button x:Name="CreateButton" Content="Create" Classes="accent" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>

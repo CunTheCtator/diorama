@@ -1,0 +1,15 @@
+<local:SettingsForm xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Diorama.Editor"
+                    x:Class="Diorama.Editor.AliasesForm">
+  <DockPanel Margin="16,20,16,0">
+    <DockPanel DockPanel.Dock="Top" Margin="12,0,12,12">
+      <Button x:Name="AddAliasButton" DockPanel.Dock="Right" Content="Add alias" />
+      <TextBlock Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap" Text="Short names for files. They work in every script." />
+    </DockPanel>
+    <Panel>
+      <TextBlock x:Name="EmptyText" Classes="secondary" Margin="12,6" Text="None yet" />
+      <ListBox x:Name="AliasList" Classes="list files" />
+    </Panel>
+  </DockPanel>
+</local:SettingsForm>

@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Diorama.Editor.ColorField">
+  <Grid x:Name="Parts" ColumnDefinitions="Auto,*,0,0">
+    <Button x:Name="ColorButton" Classes="swatch" Margin="0,0,10,0" ToolTip.Tip="Pick a color">
+      <Border x:Name="ColorSwatch" CornerRadius="5" />
+      <Button.Flyout>
+        <Flyout Placement="BottomEdgeAlignedLeft">
+          <StackPanel Spacing="12">
+            <ColorSpectrum x:Name="ColorPicker" Width="240" Height="180" Components="SaturationValue" Shape="Box" />
+            <ColorSlider ColorModel="Hsva" ColorComponent="Component1" IsAlphaVisible="False" HsvColor="{Binding #ColorPicker.HsvColor, Mode=TwoWay}" />
+          </StackPanel>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+    <TextBox x:Name="ColorBox" Grid.Column="1" Classes="field" />
+    <Slider x:Name="OpacitySlider" Grid.Column="2" Margin="0,-8" Maximum="1" SmallChange="0.01" LargeChange="0.1" IsVisible="False" ToolTip.Tip="Opacity" />
+    <TextBlock x:Name="OpacityText" Grid.Column="3" TextAlignment="Right" VerticalAlignment="Center" IsVisible="False" />
+  </Grid>
+</UserControl>

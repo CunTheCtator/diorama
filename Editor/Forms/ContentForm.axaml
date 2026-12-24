@@ -1,0 +1,30 @@
+<local:SettingsForm xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Diorama.Editor"
+                    x:Class="Diorama.Editor.ContentForm">
+  <DockPanel>
+    <Border x:Name="RecordPanel" DockPanel.Dock="Left" Width="208" Padding="12,16" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+      <ScrollViewer>
+        <StackPanel Spacing="6">
+          <ListBox x:Name="RecordList" Classes="list people" />
+          <Button x:Name="AddButton" Classes="plain" Height="36" HorizontalAlignment="Stretch" Content="Add" Foreground="{StaticResource SecondaryTextBrush}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Panel>
+      <TextBlock x:Name="EmptyText" Classes="secondary" Margin="32,24" TextWrapping="Wrap" Text="Nothing here yet. Each thing you add gets a name that scripts use." />
+      <ScrollViewer x:Name="Fields">
+        <StackPanel Margin="32,24" Spacing="16">
+          <Grid x:Name="NameRow" ColumnDefinitions="150,*" ColumnSpacing="20">
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Name in scripts" />
+            <DockPanel Grid.Column="1">
+              <Button x:Name="RenameButton" DockPanel.Dock="Right" Classes="field" Margin="10,0,0,0" Padding="14,0" Content="Rename" />
+              <TextBox x:Name="IdBox" Classes="field" IsReadOnly="True" Foreground="{StaticResource SecondaryTextBrush}" />
+            </DockPanel>
+          </Grid>
+          <StackPanel x:Name="Rows" Spacing="16" />
+        </StackPanel>
+      </ScrollViewer>
+    </Panel>
+  </DockPanel>
+</local:SettingsForm>

@@ -1,0 +1,38 @@
+dialogueBox {
+    color #f4ecd8
+    opacity 0.96
+    border #1d2433
+    borderWidth 4
+    corner 10
+    textColor #1d2433
+    shadow false
+}
+
+namePlate {
+    textColor #1d2433
+    border #1d2433
+    borderWidth 4
+    corner 10
+}
+
+buttons {
+    color #24395c
+    opacity 1
+    border #1d2433
+    borderWidth 4
+    corner 10
+    textColor #f4ecd8
+}
+
+hoveredButtons {
+    color #d8a53a
+    opacity 1
+    border #1d2433
+    borderWidth 4
+    corner 10
+    textColor #1d2433
+}
+
+menus {
+    titleButtons left
+}

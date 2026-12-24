@@ -1,0 +1,120 @@
+@label start {
+    $clues = 0
+    $askedColor = false
+    $askedRain = false
+    $askedTonight = false
+    $searchedShelf = false
+    $guessed = false
+
+    @play music nightDesk
+    @scene office #fade 1.5
+    The bridge opens at six in the morning, so this is the last night of the Ollemuide ferry, and of the lost property desk.
+    Anything nobody has claimed goes in the dumpster at seven. I've been reading tags since lunch, to see if there's anyone I ought to telephone.
+    There's one crossing left, at 21:40. The clock says twenty past nine.
+
+    @play sfx doorBell
+    @show taavi worried #at 20 #fade 0.5
+    A man comes in and holds the door behind him. It bangs if you let it go, and strangers always let it go.
+    renske "Evening. Lost something?"
+    taavi "An umbrella."
+    He says it to the stapler.
+    renske "When was this?"
+    taavi "On the 21:40.{w=0.4} Nine years ago, in March."
+    People do come back for things. The record is eleven months, for a set of teeth.
+    I give him the form. He prints KULL, TAAVI in the first box, and next to Description he writes "umbrella" and stops.
+    renske "*Nobody loses an umbrella in that voice."
+    @jump questions
+}
+
+@label questions {
+    He turns the pen over and waits for me to say something.
+
+    @menu {
+        "What color was it?" @if !askedColor {
+            $askedColor = true
+            $clues += 1
+            renske "What color was it?"
+            taavi "Black."
+            I write down black.
+            taavi "Dark green. It was a long time ago."
+            Most people who've lost an umbrella start with the handle.
+            @jump questions
+        }
+        "Was it raining that night?" @if !askedRain {
+            $askedRain = true
+            $clues += 1
+            renske "Was it raining that night?"
+            @show taavi surprised
+            @bob taavi #times 1 #height 2 #every 0.3
+            taavi "No, it was clear. You could see both lights from the quay."
+            @show taavi worried
+            taavi "I had my good jacket on. I was seeing someone about a job, and I'd dressed for it."
+            I leave the space for the weather empty.
+            @jump questions
+        }
+        "Why come tonight?" @if !askedTonight {
+            $askedTonight = true
+            $clues += 1
+            renske "You've had nine years. Why tonight?"
+            taavi "They said on the radio it was all going in the dumpster."
+            He sets his hands on the counter about a brick's length apart, looks at the gap, and puts them in his pockets.
+            @jump questions
+        }
+        "It's a lunch tin, isn't it?" @if finishedOnce {
+            $guessed = true
+            renske "It's a lunch tin, isn't it?"
+            @show taavi surprised
+            taavi "How did you know that?"
+            renske "I've been reading tags since lunch."
+            @jump lunchTin
+        }
+        "Look on the shelf" {
+            @jump shelf
+        }
+        "Tell him the desk is closed" {
+            @jump closingTime
+        }
+    }
+}
+
+@label shelf {
+    @if !searchedShelf {
+        $searchedShelf = true
+        renske "I'll have a look."
+        The unclaimed shelf is behind me. Everything on it has a brown tag in my handwriting.
+    }
+
+    @searchShelf picked
+
+    @if picked == "lunchTin" {
+        @jump lunchTin
+    } @else if picked == "umbrella" {
+        @jump duckUmbrella
+    } @else {
+        @jump wrongItem
+    }
+}
+
+@label wrongItem {
+    @if picked == "skiBoot" {
+        I put the {item=skiBoot} on the counter.
+        taavi "Is there another one?"
+        renske "There's never another one."
+    } @else if picked == "flask" {
+        I put the {item=flask} on the counter.
+        He holds it to his ear and shakes it.
+        renske "There was soup in it. I dealt with that."
+    } @else if picked == "kite" {
+        I put the {item=kite} on the counter.
+        taavi "My sister had one like that."
+        renske "Did she leave it on a ferry?"
+        taavi "In a tree."
+    } @else {
+        I put the {item=fishbowl} on the counter.
+        taavi "Was there a..."
+        renske "There was. He lives at the harbormaster's now."
+    }
+
+    It goes back on the shelf. We've [tagsRead] of [tagCount] tags behind us and the clock is getting on.
+    @jump shelf
+}

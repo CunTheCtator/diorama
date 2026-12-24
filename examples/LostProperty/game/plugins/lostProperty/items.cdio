@@ -1,0 +1,47 @@
+umbrella {
+    name "yellow umbrella"
+    tag "Child's umbrella, ducks. Left on the 14:10, school trip. Rang the school. They have eleven of their own."
+    picture umbrella
+    x 143
+    y 200
+}
+
+flask {
+    name "vacuum flask"
+    tag "Left on the upper deck in January. Contents: soup. Do not open."
+    picture flask
+    x 746
+    y 200
+}
+
+kite {
+    name "purple kite"
+    tag "Came down on the car deck. Nobody aboard was flying one."
+    picture kite
+    x 1353
+    y 200
+}
+
+skiBoot {
+    name "left ski boot"
+    tag "One ski boot, left, size 43. Nearest snow: 600 km."
+    picture skiBoot
+    x 143
+    y 620
+}
+
+lunchTin {
+    name "gray lunch tin"
+    tag "Outside the wheelhouse door, 21:40 crossing, 9 March. Nine years ago now. T.K. on the lid. Rattles."
+    picture lunchTin
+    x 746
+    y 620
+}
+
+fishbowl {
+    name "goldfish bowl"
+    tag "Found on a seat with the belt done up. Occupied. See harbormaster."
+    picture fishbowl
+    x 1353
+    y 620
+}

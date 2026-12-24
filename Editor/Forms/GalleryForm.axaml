@@ -1,0 +1,49 @@
+<local:SettingsForm xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Diorama.Editor"
+                    x:Class="Diorama.Editor.GalleryForm">
+  <ScrollViewer x:Name="Scroller">
+    <StackPanel Margin="28,20,28,24" Spacing="18">
+      <DockPanel>
+        <ToggleSwitch x:Name="EnabledSwitch" DockPanel.Dock="Right" OnContent="On" OffContent="Off" MinWidth="0" />
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Classes="group" Text="Gallery" />
+          <TextBlock x:Name="EnabledText" Classes="secondary" TextWrapping="Wrap" />
+        </StackPanel>
+      </DockPanel>
+      <StackPanel x:Name="GalleryPanel" Spacing="18">
+        <Border Height="1" Background="{StaticResource LineBrush}" />
+        <StackPanel Spacing="12">
+          <TextBlock Classes="group" Text="Images" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Margin="0,-8,0,0" Text="Every background and illustration is here unless you hide it. Drag to reorder." />
+          <TextBlock x:Name="NoImagesText" Classes="secondary" Text="None yet" />
+          <Panel>
+            <UniformGrid x:Name="ImageGrid" Columns="4" ColumnSpacing="14" RowSpacing="16" />
+            <Canvas IsHitTestVisible="False">
+              <Border x:Name="DropMark" Width="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}" IsVisible="False" />
+            </Canvas>
+          </Panel>
+          <TextBlock x:Name="UnusedText" Classes="secondary" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel x:Name="HiddenPanel" Spacing="12">
+          <Border Height="1" Background="{StaticResource LineBrush}" />
+          <TextBlock Classes="group" Text="Hidden" />
+          <StackPanel x:Name="HiddenRows" Spacing="8" />
+        </StackPanel>
+        <Border Height="1" Background="{StaticResource LineBrush}" />
+        <StackPanel Spacing="10">
+          <DockPanel>
+            <Button x:Name="AddEndingButton" DockPanel.Dock="Right" Content="Add ending" />
+            <TextBlock Classes="group" VerticalAlignment="Center" Text="Endings" />
+          </DockPanel>
+          <TextBlock x:Name="NoEndingsText" Classes="secondary" Text="None yet" />
+          <Grid x:Name="EndingHeadings" ColumnDefinitions="200,*" ColumnSpacing="10">
+            <TextBlock Classes="secondary" Text="Name in scripts" />
+            <TextBlock Grid.Column="1" Classes="secondary" Text="Title on screen" />
+          </Grid>
+          <StackPanel x:Name="EndingRows" Spacing="8" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</local:SettingsForm>

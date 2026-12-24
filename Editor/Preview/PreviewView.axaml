@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Diorama.Editor"
+             x:Class="Diorama.Editor.PreviewView">
+  <StackPanel Margin="16,16,16,12" Spacing="8">
+    <local:AspectBox Ratio="1.7778">
+      <Border Background="{StaticResource MiddleBrush}" CornerRadius="4" ClipToBounds="True">
+        <Panel>
+          <StackPanel x:Name="Hint" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16" Spacing="12">
+            <TextBlock x:Name="HintText" Classes="secondary" TextWrapping="Wrap" TextAlignment="Center" />
+            <Button x:Name="TurnOnButton" HorizontalAlignment="Center" Content="Turn on" />
+          </StackPanel>
+          <Image x:Name="Picture" Stretch="Uniform" />
+        </Panel>
+      </Border>
+    </local:AspectBox>
+    <DockPanel>
+      <TextBlock x:Name="MusicText" DockPanel.Dock="Right" Classes="secondary" Margin="12,0,0,0" MaxWidth="180" TextTrimming="CharacterEllipsis" ToolTip.Tip="The music playing here" />
+      <TextBlock x:Name="CaptionText" Classes="secondary" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+  </StackPanel>
+</UserControl>

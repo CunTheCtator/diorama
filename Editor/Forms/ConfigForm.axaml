@@ -1,0 +1,92 @@
+<local:SettingsForm xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Diorama.Editor"
+                    x:Class="Diorama.Editor.ConfigForm">
+  <ScrollViewer>
+    <StackPanel Margin="28,24" Spacing="10">
+      <TextBlock Classes="group" Text="Novel" />
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Title" />
+        <TextBox x:Name="TitleBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <TextBlock x:Name="TitleNote" Classes="secondary" Margin="170,0,0,0" TextWrapping="Wrap" Text="Players&apos; saves are kept in a folder with the title as its name, so players won&apos;t find their saves from the old title." />
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Version" />
+        <TextBox x:Name="VersionBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Starts at label" />
+        <ComboBox x:Name="LabelBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Icon" />
+        <ComboBox x:Name="IconBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <Border Height="1" Margin="0,8" Background="{StaticResource LineBrush}" />
+      <DockPanel>
+        <Button x:Name="AddImageButton" DockPanel.Dock="Right" Content="Add image" />
+        <TextBlock Classes="group" VerticalAlignment="Center" Text="Title screen" />
+      </DockPanel>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Background" />
+        <ComboBox x:Name="BackgroundBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Logo" />
+        <ComboBox x:Name="LogoBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <TextBlock x:Name="LogoNote" Classes="secondary" Margin="170,0,0,0" TextWrapping="Wrap" Text="To add a logo or icon, choose Other as the kind of image." />
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Music" />
+        <ComboBox x:Name="MusicBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <Border Height="1" Margin="0,8" Background="{StaticResource LineBrush}" />
+      <TextBlock Classes="group" Text="Text" />
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Font" />
+        <ComboBox x:Name="FontBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Bold font" />
+        <ComboBox x:Name="BoldFontBox" Grid.Column="1" Classes="field" />
+      </Grid>
+      <TextBlock x:Name="FontNote" Classes="secondary" Margin="170,0,0,0" TextWrapping="Wrap" Text="Fonts from the novel&apos;s game folder show up here (.ttf and .otf)." />
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Size" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+          <local:NumberBox x:Name="SizeBox" CanBeZero="False" Classes="field short" />
+        </StackPanel>
+      </Grid>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Speed" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+          <local:NumberBox x:Name="SpeedBox" CanBeZero="False" Classes="field short" />
+          <TextBlock Classes="secondary" VerticalAlignment="Center" Text="characters per second" />
+        </StackPanel>
+      </Grid>
+      <Border Height="1" Margin="0,8" Background="{StaticResource LineBrush}" />
+      <TextBlock Classes="group" Text="Timing" />
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Fade" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+          <local:NumberBox x:Name="FadeBox" Classes="field short" />
+          <TextBlock Classes="secondary" VerticalAlignment="Center" Text="seconds" />
+        </StackPanel>
+      </Grid>
+      <Grid ColumnDefinitions="150,*" ColumnSpacing="20">
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="Music crossfade" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+          <local:NumberBox x:Name="MusicFadeBox" Classes="field short" />
+          <TextBlock Classes="secondary" VerticalAlignment="Center" Text="seconds" />
+        </StackPanel>
+      </Grid>
+      <Border Height="1" Margin="0,8" Background="{StaticResource LineBrush}" />
+      <DockPanel>
+        <Button x:Name="AddVariableButton" DockPanel.Dock="Right" Content="Add variable" />
+        <TextBlock Classes="group" VerticalAlignment="Center" Text="Variables kept between playthroughs" />
+      </DockPanel>
+      <TextBlock x:Name="NoVariablesText" Classes="secondary" Margin="0" TextWrapping="Wrap" Text="None yet" />
+      <StackPanel x:Name="VariableRows" Spacing="10" />
+    </StackPanel>
+  </ScrollViewer>
+</local:SettingsForm>

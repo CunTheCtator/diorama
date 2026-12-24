@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <RootNamespace>Diorama.Editor</RootNamespace>
+    <AssemblyName>DioramaEditor</AssemblyName>
+    <AssemblyTitle>Diorama Editor</AssemblyTitle>
+    <ApplicationIcon>..\Player\Icon.ico</ApplicationIcon>
+    <InvariantGlobalization Condition="$(RuntimeIdentifier.StartsWith('linux'))">true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Diorama\Diorama.csproj" />
+    <ProjectReference Include="..\ReleaseBuilder\ReleaseBuilder.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Fonts\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Script\Dio.xshd" LogicalName="Dio.xshd" />
+    <EmbeddedResource Include="Script\CSharp.xshd" LogicalName="CSharp.xshd" />
+    <EmbeddedResource Include="$(PlayersDirectory)/Player.*.zip" LogicalName="%(Filename)%(Extension)" Condition="'$(PlayersDirectory)' != ''" />
+  </ItemGroup>
+  <Target Name="EmbedEngineForPlugins" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveReferences;FindReferenceAssembliesForReferences">
+    <ItemGroup>
+      <EngineFile Include="@(ReferencePathWithRefAssemblies)" Condition="'%(Filename)' == 'Diorama' Or '%(Filename)' == 'MonoGame.Framework' Or '%(Filename)' == 'FontStashSharp.MonoGame' Or '%(Filename)' == 'FontStashSharp.Base'" />
+      <EmbeddedResource Include="@(EngineFile)" LogicalName="Engine/%(Filename)%(Extension)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="LeaveOutUnusedFiles" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Filename)%(Extension)' == 'ReleaseBuilder.runtimeconfig.json'" />
+    </ItemGroup>
+  </Target>
+</Project>

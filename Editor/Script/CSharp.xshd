@@ -1,0 +1,95 @@
+<SyntaxDefinition name="CSharp" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#8c8c8c" fontStyle="italic" />
+  <Color name="Text" foreground="#efcb8b" />
+  <Color name="Keyword" foreground="#8fb4ff" fontWeight="bold" />
+  <Color name="Type" foreground="#7fd6c2" />
+  <Color name="Number" foreground="#ffb086" />
+  <RuleSet>
+    <Span color="Comment" begin="//" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Text" begin="&quot;" end="&quot;">
+      <RuleSet>
+        <Span begin="\\" end="." />
+      </RuleSet>
+    </Span>
+    <Span color="Text" begin="'" end="'">
+      <RuleSet>
+        <Span begin="\\" end="." />
+      </RuleSet>
+    </Span>
+    <Keywords color="Keyword">
+      <Word>abstract</Word>
+      <Word>as</Word>
+      <Word>base</Word>
+      <Word>bool</Word>
+      <Word>break</Word>
+      <Word>byte</Word>
+      <Word>case</Word>
+      <Word>catch</Word>
+      <Word>class</Word>
+      <Word>const</Word>
+      <Word>continue</Word>
+      <Word>decimal</Word>
+      <Word>default</Word>
+      <Word>do</Word>
+      <Word>double</Word>
+      <Word>else</Word>
+      <Word>enum</Word>
+      <Word>event</Word>
+      <Word>explicit</Word>
+      <Word>false</Word>
+      <Word>finally</Word>
+      <Word>float</Word>
+      <Word>for</Word>
+      <Word>foreach</Word>
+      <Word>get</Word>
+      <Word>if</Word>
+      <Word>in</Word>
+      <Word>init</Word>
+      <Word>int</Word>
+      <Word>interface</Word>
+      <Word>internal</Word>
+      <Word>is</Word>
+      <Word>long</Word>
+      <Word>namespace</Word>
+      <Word>new</Word>
+      <Word>not</Word>
+      <Word>null</Word>
+      <Word>object</Word>
+      <Word>or</Word>
+      <Word>out</Word>
+      <Word>override</Word>
+      <Word>params</Word>
+      <Word>private</Word>
+      <Word>protected</Word>
+      <Word>public</Word>
+      <Word>readonly</Word>
+      <Word>record</Word>
+      <Word>ref</Word>
+      <Word>return</Word>
+      <Word>sealed</Word>
+      <Word>set</Word>
+      <Word>short</Word>
+      <Word>static</Word>
+      <Word>string</Word>
+      <Word>struct</Word>
+      <Word>switch</Word>
+      <Word>this</Word>
+      <Word>throw</Word>
+      <Word>true</Word>
+      <Word>try</Word>
+      <Word>typeof</Word>
+      <Word>uint</Word>
+      <Word>using</Word>
+      <Word>var</Word>
+      <Word>virtual</Word>
+      <Word>void</Word>
+      <Word>when</Word>
+      <Word>while</Word>
+      <Word>with</Word>
+      <Word>yield</Word>
+    </Keywords>
+    <Rule color="Type">\b[A-Z][\p{L}\p{Nd}_]*\b(?!\s*\()</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?[fdmL]?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

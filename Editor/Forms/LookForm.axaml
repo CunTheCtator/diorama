@@ -1,0 +1,19 @@
+<local:SettingsForm xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Diorama.Editor"
+                    x:Class="Diorama.Editor.LookForm">
+  <DockPanel>
+    <Border DockPanel.Dock="Left" Width="180" Padding="12,16" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+      <ListBox x:Name="PageList" Classes="list people" />
+    </Border>
+    <ScrollViewer x:Name="Scroller">
+      <StackPanel Margin="28,24" Spacing="18">
+        <DockPanel x:Name="MatchPanel">
+          <Button x:Name="MatchButton" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Content="Match the buttons" />
+          <TextBlock x:Name="MatchText" Classes="secondary" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </DockPanel>
+        <ContentControl x:Name="PageHost" HorizontalContentAlignment="Stretch" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</local:SettingsForm>

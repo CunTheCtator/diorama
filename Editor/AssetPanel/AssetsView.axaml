@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Diorama.Editor"
+             x:Class="Diorama.Editor.AssetsView"
+             DragDrop.AllowDrop="True"
+             Background="{StaticResource SideBrush}">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="44" Padding="12,0" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="4">
+        <Button x:Name="ImagesButton" Classes="tab" Content="Images" />
+        <Button x:Name="AudioButton" Grid.Column="1" Classes="tab" Content="Audio" />
+        <TextBox x:Name="FindBox" Grid.Column="2" Margin="8,0,4,0" MinHeight="30" Height="30" Padding="10,5" VerticalContentAlignment="Center" PlaceholderText="Find" />
+        <Button x:Name="AddButton" Grid.Column="3" Content="Add" />
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Padding="16,8" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+      <TextBlock x:Name="HintText" Classes="secondary" TextWrapping="Wrap" />
+    </Border>
+    <Panel>
+      <local:ImagesView x:Name="Images" />
+      <local:AudioView x:Name="Audio" />
+    </Panel>
+  </DockPanel>
+</UserControl>

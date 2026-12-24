@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Diorama.Editor"
+        x:Class="Diorama.Editor.MainWindow"
+        Title="Diorama Editor"
+        Width="1440"
+        Height="900"
+        MinWidth="1040"
+        MinHeight="600">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="52" Padding="6,0,16,0" Background="{StaticResource BarBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Button x:Name="CheckButton" Classes="plain" Height="34" Content="Check everything" />
+          <Button x:Name="RunLabelButton" Height="34" ToolTip.Tip="Starts at the label the cursor is in (Ctrl+Enter or Cmd+Enter)" />
+          <Button x:Name="ValuesButton" Classes="plain" Height="34" ToolTip.Tip="Choose which values the variables have when you play from a label" />
+          <Button x:Name="RunButton" Classes="accent" Height="34" Padding="18,7">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Data="M0 0 10 6 0 12Z" VerticalAlignment="Center" />
+              <TextBlock Text="Play" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+        <Button x:Name="NovelButton" Classes="plain" Height="34" Padding="10,0" VerticalAlignment="Center">
+          <Button.Flyout>
+            <MenuFlyout Placement="BottomEdgeAlignedLeft">
+              <MenuItem x:Name="NewItem" Header="New novel..." />
+              <MenuItem x:Name="OpenItem" Header="Open novel..." />
+              <MenuItem x:Name="ReleaseItem" Header="Release..." />
+              <Separator />
+              <MenuItem x:Name="LivePreviewItem" Header="Live preview" ToggleType="CheckBox" ToolTip.Tip="Turn it off if the editor is slow on this computer" />
+            </MenuFlyout>
+          </Button.Flyout>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock x:Name="NovelText" FontSize="15" FontWeight="SemiBold" MaxWidth="420" TextTrimming="CharacterEllipsis" />
+            <Path Data="M0 0 3 3 6 0" Stroke="{StaticResource SecondaryTextBrush}" StrokeThickness="1.6" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+        <TextBlock x:Name="StatusText" Classes="secondary" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="Ctrl+S or Cmd+S saves" />
+      </DockPanel>
+    </Border>
+    <Panel>
+      <StackPanel x:Name="Welcome" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+        <TextBlock FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Text="Open a novel to start" />
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+          <Button x:Name="NewButton" Content="New novel..." />
+          <Button x:Name="OpenButton" Classes="accent" Content="Open novel..." />
+        </StackPanel>
+      </StackPanel>
+      <Grid x:Name="Workspace" ColumnDefinitions="232,1,*,1,416">
+        <Grid.Styles>
+          <Style Selector="GridSplitter">
+            <Setter Property="Width" Value="7" />
+            <Setter Property="Margin" Value="-3,0" />
+            <Setter Property="ZIndex" Value="1" />
+            <Setter Property="Background" Value="Transparent" />
+          </Style>
+        </Grid.Styles>
+        <local:FilesView x:Name="Files" />
+        <Border Grid.Column="1" Background="{StaticResource LineBrush}" />
+        <GridSplitter Grid.Column="1" />
+        <local:ScriptView x:Name="Script" Grid.Column="2" />
+        <Border Grid.Column="3" Background="{StaticResource LineBrush}" />
+        <GridSplitter Grid.Column="3" />
+        <DockPanel Grid.Column="4" Background="{StaticResource SideBrush}">
+          <local:PreviewView x:Name="Preview" DockPanel.Dock="Top" />
+          <local:AssetsView x:Name="Assets" />
+        </DockPanel>
+      </Grid>
+    </Panel>
+  </DockPanel>
+</Window>

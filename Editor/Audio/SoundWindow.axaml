@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Diorama.Editor.SoundWindow"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24" Spacing="10">
+    <TextBlock x:Name="FileText" Opacity="0.7" TextWrapping="Wrap" />
+    <TextBlock Text="What is it?" />
+    <ComboBox x:Name="KindBox" HorizontalAlignment="Stretch" />
+    <TextBlock Text="Name in scripts" />
+    <TextBox x:Name="NameBox" />
+    <TextBlock x:Name="ResultText" TextWrapping="Wrap" Opacity="0.7" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button x:Name="SkipButton" Content="Skip" IsCancel="True" />
+      <Button x:Name="AddButton" Content="Add" Classes="accent" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>
